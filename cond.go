@@ -115,7 +115,7 @@ func isNilableKind[T any]() bool {
 	var zero T
 	t := reflect.TypeOf(&zero).Elem()
 	switch t.Kind() {
-	case reflect.Ptr, reflect.Slice, reflect.Map,
+	case reflect.Pointer, reflect.Slice, reflect.Map,
 		reflect.Chan, reflect.Func, reflect.Interface:
 		return true
 	}
@@ -279,7 +279,7 @@ func IsEmpty(value any) bool {
 func isEmptyReflect(value any) bool {
 	rv := reflect.ValueOf(value)
 	switch rv.Kind() {
-	case reflect.Ptr, reflect.Interface,
+	case reflect.Pointer, reflect.Interface,
 		reflect.Chan, reflect.Func:
 		return rv.IsNil()
 	case reflect.Slice, reflect.Map:
