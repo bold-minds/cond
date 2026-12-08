@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] — 2026-12-08
+
+No API or behaviour changes.
+
+### Changed
+
+- `README.md` rewritten to match the code: it documents all five
+  exported functions (`If`, `IsEmpty`, `IsInt`, `IsFloat`,
+  `IsNumeric`) instead of claiming there are two, the Quick start
+  compiles and shows its real output, and the `IsEmpty` table is
+  corrected (channels are empty only when nil; `uintptr` and named
+  scalar types return `false`).
+- Package doc comment names all five functions; the `IsEmpty` doc
+  states the channel rule.
+- CI: the shared bold-minds workflow (lint, tests on Linux, macOS and
+  Windows at the `go.mod` version and latest stable, race detector,
+  coverage floor, govulncheck) and CodeQL, with every action pinned to
+  a commit SHA. Shared `.golangci.yml` and Dependabot config.
+- `scripts/validate.sh`, `CONTRIBUTING.md` and `SECURITY.md` synced
+  with the template.
+
+### Removed
+
+- Admin-only repository setup script and checklist.
+
 ## [0.2.1] — 2026-04-05
 
 ### Added
