@@ -18,12 +18,12 @@ jobs:
         go: [ '1.21', 'stable' ]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go }}
 
@@ -74,12 +74,12 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: 'stable'
 
@@ -90,7 +90,9 @@ jobs:
         # v6, you must update to golangci-lint-action v7". The
         # .golangci.yml in this repo uses the v2 config schema, so
         # the action version and binary version must be aligned.
+        # The binary must be built with a Go at least as new as Go
+        # 'stable' (1.27 now); older ones fail typecheck on the stdlib.
         uses: golangci/golangci-lint-action@v7
         with:
-          version: v2.0.2
+          version: v2.15.0
           args: --timeout=10m
