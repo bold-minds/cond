@@ -1,9 +1,8 @@
-// Package cond provides conditional primitives that Go's language
-// intentionally omits: a typed ternary and a zero-value/blank check.
+// Package cond provides conditional primitives Go leaves out: a typed
+// ternary (If), a blank-value check (IsEmpty), and numeric type
+// predicates (IsInt, IsFloat, IsNumeric).
 //
-// Two functions, one file, zero external dependencies. This package
-// pairs with the other bold-minds utility libraries but has no
-// dependency on any of them.
+// It has no dependencies outside the standard library.
 //
 // # Design notes
 //
@@ -197,6 +196,10 @@ func IsNumeric(value any) bool {
 // both return false — the pointer is present. This is deliberately
 // symmetric across all pointer element types; callers who want to
 // test the pointee should dereference first: IsEmpty(*p).
+//
+// Channels follow the same rule: a channel is empty exactly when it is
+// nil. Its buffer is not inspected, so IsEmpty(make(chan int, 1)) is
+// false.
 //
 // # Floats: NaN, infinities, and signed zero
 //
