@@ -1,6 +1,7 @@
 # cond
 
 [![tests](https://github.com/bold-minds/cond/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/bold-minds/cond/actions/workflows/test.yaml)
+[![coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/clairevnext/d33f0b7f460108b855b5f0799d285a59/raw/coverage.json)](https://github.com/bold-minds/cond/actions/workflows/test.yaml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/bold-minds/cond.svg)](https://pkg.go.dev/github.com/bold-minds/cond)
 [![License: MIT](https://img.shields.io/github/license/bold-minds/cond)](LICENSE)
 
